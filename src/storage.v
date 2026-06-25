@@ -5,6 +5,11 @@ import os
 
 const data_file = 'expenses.json'
 
+fn (t Tracker) save() ! {
+	content := json.encode(t.expenses)
+	os.write_file(data_file, content)!
+}
+
 fn load() Tracker {
 	if !os.exists(data_file) {
 		return Tracker{}
